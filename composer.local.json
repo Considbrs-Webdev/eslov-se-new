@@ -14,17 +14,21 @@
     {
       "type": "vcs",
       "url": "https://github.com/Considbrs-Webdev/modularity-arcgis-map"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/Considbrs-Webdev/typesense-search"
     }
   ],
   "require": {
     "considbrs-webdev/modularity-arcgis-map": "dev-dev",
     "considbrs-webdev/modularity-noticeboard": "dev-dev",
     "helsingborg-stad/api-event-manager": "3.19.0",
-    "considbrs-webdev/eslov-customisation": "1.4.0",
+    "considbrs-webdev/eslov-customisation": "dev-dev",
     "considbrs-webdev/eslov-event-review": "dev-main",
     "considbrs-webdev/modularity-opening-hours": "1.1.0",
     "municipio-se/visma-xml-import": "dev-main",
-    "considbrs-webdev/typesense-search": "1.9.2",
+    "considbrs-webdev/typesense-search": "dev-cursor/search-extensibility-hooks-1f18",
     "wpackagist-plugin/mailpoet": "^5.17",
     "wpackagist-plugin/two-factor": "^0.9.1"
   },
