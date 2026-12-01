@@ -26,6 +26,8 @@
     "helsingborg-stad/api-event-manager": "3.19.0",
     "considbrs-webdev/eslov-customisation": "dev-dev",
     "considbrs-webdev/eslov-event-review": "dev-main",
+    "considbrs-webdev/revisionary-municipio-frontend": "1.4.1",
+    "wpackagist-plugin/revisionary": "4.3.6",
     "considbrs-webdev/modularity-opening-hours": "1.1.0",
     "municipio-se/visma-xml-import": "dev-main",
     "considbrs-webdev/typesense-search": "dev-cursor/search-extensibility-hooks-1f18",
