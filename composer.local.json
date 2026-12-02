@@ -30,7 +30,7 @@
     "wpackagist-plugin/revisionary": "4.3.6",
     "considbrs-webdev/modularity-opening-hours": "1.1.0",
     "municipio-se/visma-xml-import": "dev-main",
-    "considbrs-webdev/typesense-search": "dev-cursor/search-extensibility-hooks-1f18",
+    "considbrs-webdev/typesense-search": "dev-cursor/quick-search-slot-events-18d4",
     "wpackagist-plugin/mailpoet": "^5.17",
     "wpackagist-plugin/two-factor": "^0.9.1"
   },
