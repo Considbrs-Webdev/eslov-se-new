@@ -64,7 +64,7 @@ Runs upstream Modularity V5→V8 migrations (module post types, grid classes, ma
 
 Also runs as the first step of `wp eslov migrate all --network` (`run_order` 5).
 
-**Upstream bug (shim):** `AcfModuleMigrationHandler::migrateFieldByType()` declared `: bool` but `update_field()` can return an `int` meta ID on first write. `ModularityUpgradeRunner` preloads a patched handler from `eslov-customisation` before `Upgrade::upgrade()` (same pattern as `MunicipioTermCacheFix`). Remove shim when upstream ships the bool cast.
+**Upstream bug (fixed in the installed theme):** `AcfModuleMigrationHandler::migrateFieldByType()` used to declare `: bool` while `update_field()` can return an int meta ID. Municipio 7.67.21 already casts those results to bool. The preloaded copy in `eslov-customisation` was removed 2026-12-04. Do not add it back.
 
 **Expected warnings (non-fatal):**
 
@@ -243,7 +243,9 @@ Add a row for every error fixed. Agents: update Status when done.
 
 ## Shim registry
 
-Runtime shims that remain after migration (aim to keep this list short):
+Runtime shims that remain after migration (aim to keep this list short).
+
+**Living list, checked 2026-12-04:** [customisation-lifespan.md](../../wp-content/plugins/eslov-customisation/docs/customisation-lifespan.md). This table is the cutover log. The term-cache preload is already gone (separate caches since Municipio 7.54.15). The `AcfModuleMigrationHandler` preload and `accordion.scss` were removed the same day; see that file.
 
 
 | Hook / filter                                                                            | Replaces (LTS)                                                                | Can remove after?                                                                                                |
@@ -255,14 +257,14 @@ Runtime shims that remain after migration (aim to keep this list short):
 | `Modularity/Module/Posts/GetPosts/Args` + `Posts/template` → `ModPostsTaxonomyFiltering` | `municipio-extended/autoload/mod-posts-filtering.php`                         | Permanent Eslöv site feature (multi-taxonomy mod-posts filter)                                                   |
 | `AcfFields/ModPostsFilteringFields`                                                      | Same — ACF repeater UI                                                        | Permanent — editors create/edit filter rows                                                                      |
 | `Modularity/Module/Posts/template` → `ModPostsHideTermIcons`                             | LTS post cards (no term icons); respects `posts_fields` for comment count     | Permanent — Municipio has no “hide term icon” setting; commentCount __get bug on `BackwardsCompatiblePostObject` |
-| Preload patched `Municipio\Helper\Term\Term` (`MunicipioTermCacheFix`)                   | Municipio core icon/colour cache collision                                    | After upstream Municipio ships separate icon/colour caches                                                       |
-| Preload patched `AcfModuleMigrationHandler` (`ModularityUpgradeRunner`)                   | Upstream Modularity upgrade bool return type vs ACF `update_field()` int      | After upstream Modularity ships bool cast on migrator returns                                                    |
+| Preload patched `Municipio\Helper\Term\Term` (`MunicipioTermCacheFix`)                   | Municipio core icon/colour cache collision                                    | Removed 2026-11-16. Upstream has had separate icon and colour caches since 7.54.15. Do not restore.             |
+| Preload patched `AcfModuleMigrationHandler` (`ModularityUpgradeRunner`)                   | Upstream Modularity upgrade bool return type vs ACF `update_field()` int      | Removed 2026-12-04. Installed Municipio 7.67.21 already casts migrator results to bool. Do not restore.         |
 | `site-overrides.scss` → `event-cards.scss`                                               | `api-event-manager-integration` index cards missing `c-card__paint-container` | After new Gutenberg event integration replaces `mod-event` index                                                 |
 | `site-overrides.scss` → `posts-slider-segments.scss`                                     | Styleguide 560px min-height on segment-in-slider vs LTS content-sized cards   | After upstream styleguide scopes 560px away from `c-slider--post` (or display_as change)                         |
 | `Modularity/Display/SanitizeContent` priority 9 + `the_content` 12 + `mod-text/viewData` + `acf/format_value/type=wysiwyg` priority 8 + `acf_the_content` 12 → `NestedModularityShortcodes` | LTS Text and Manual input content: `wpautop` then `do_shortcode()` for nested `[modularity id="…"]` | Optional: if content is later migrated to native module layout/container data                                    |
 | `Modularity/Display/mod-manualinput/viewData` → `ManualInputLinkNormalize`               | LTS ManualInput `link['url']` normalize (dropped upstream)                    | After upstream Modularity restores link normalize or components accept ACF link arrays                           |
 | `SiteScripts` (`source/js/site.js` → `slider-nav-state.js`)                              | No styleguide arrow disable on custom prev/next                               | Permanent — depends on `js-styleguidejs` `slider:ready`                                                          |
-| `site-overrides.scss` → `accordion.scss`                                                 | Styleguide v3 accordion has no item ring; outset outline clipped by `contain: paint` | After upstream accordion ships an inset focus ring                                                    |
+| `site-overrides.scss` → `accordion.scss`                                                 | Styleguide v3 accordion has no item ring; outset outline clipped by `contain: paint` | Removed 2026-12-04. Styleguide 3.36.14 uses `outline-offset: -2px`, and the ring stays visible inside `contain: paint`. |
 | `site-overrides.scss` → `slider-arrows.scss` (`@layer theme`)                            | Styleguide hangs/insets `.c-slider__arrow` via `--c-slider--base` multipliers        | Permanent site preference unless upstream adds an arrow-inset token                                   |
 | `acf/load_field` → `SectionModuleWysiwyg` (split/featured, card, full text)              | `municipio-extended/autoload/sections.php` WYSIWYG overrides                         | Permanent — Eslöv editors author HTML in section Text; upstream split/card stay textarea              |
 
@@ -277,12 +279,12 @@ Runtime shims that remain after migration (aim to keep this list short):
 | `ChildPageLinksBelowTitle` / `TaxonomyTaglist` / `SingularTaxonomyCustomizer` | No             | **Keep** — Municipio core lacks singular per-CPT taxonomy chips + Customizer; LTS left-bar colours via owned markup |
 | `ModPostsTaxonomyFiltering` + ACF fields          | No             | **Keep** — permanent Eslöv editor feature (multi-tax AND/NOT IN)                                     |
 | `ModPostsHideTermIcons` / `PostObjectWithoutIcon` | No             | **Keep** until Municipio adds hide-icon setting + fixes `BackwardsCompatiblePostObject` commentCount |
-| `MunicipioTermCacheFix`                           | No             | **Keep** — upstream Municipio cache collision bug                                                    |
+| `MunicipioTermCacheFix`                           | No             | **Removed** 2026-11-16 — upstream caches are already separate                                        |
 | `NestedModularityShortcodes`                      | Maybe          | **Keep for now** — text modules and manual input content; optional future migration off nested shortcodes |
 | `event-cards.scss`                                | No             | **Keep** until Gutenberg event integration replaces `mod-event` index                                |
 | `TopSidebarLayout`                                | No             | **Keep** — layout/CSS preference for top-sidebar band; not a meta key transform                      |
 | `ManualInputLinkNormalize`                        | No             | **Keep** — upstream regression; ACF link fields must remain arrays in DB (2026-08-03)                |
-| `accordion.scss`                                  | No             | **Keep** — styleguide v3 clips accordion item focus ring (`contain: paint`); 2026-08-13               |
+| `accordion.scss`                                  | No             | **Removed** 2026-12-04 — styleguide inset outline is visible                                          |
 | `slider-arrows.scss` (`@layer theme`)             | No             | **Keep** — styleguide has no arrow-inset token; flush arrows to slider box (`left`/`right: 0`)       |
 | `SectionModuleWysiwyg`                            | No             | **Keep** — editor UI preference (LTS full WYSIWYG on section Text); not a meta-key transform (2026-08-14) |
 
