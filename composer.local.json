@@ -21,7 +21,7 @@
     }
   ],
   "require": {
-    "considbrs-webdev/eslov-customisation": "1.6.0",
+    "considbrs-webdev/eslov-customisation": "1.6.1",
     "considbrs-webdev/eslov-event-review": "dev-main",
     "considbrs-webdev/modularity-arcgis-map": "dev-dev",
     "considbrs-webdev/modularity-noticeboard": "dev-dev",
