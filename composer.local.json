@@ -14,19 +14,26 @@
     {
       "type": "vcs",
       "url": "https://github.com/Considbrs-Webdev/modularity-arcgis-map"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/Considbrs-Webdev/typesense-search"
     }
   ],
   "require": {
-    "considbrs-webdev/eslov-customisation": "1.4.0",
+    "considbrs-webdev/eslov-customisation": "1.6.0",
     "considbrs-webdev/eslov-event-review": "dev-main",
     "considbrs-webdev/modularity-arcgis-map": "dev-dev",
     "considbrs-webdev/modularity-noticeboard": "dev-dev",
-    "helsingborg-stad/api-event-manager": "3.19.0",
     "considbrs-webdev/modularity-opening-hours": "1.1.0",
+    "considbrs-webdev/revisionary-municipio-frontend": "1.4.1",
+    "considbrs-webdev/typesense-search": "1.12.0",
+    "helsingborg-stad/api-event-manager": "3.19.0",
     "municipio-se/visma-xml-import": "dev-main",
-    "considbrs-webdev/typesense-search": "1.9.2",
-    "wpackagist-plugin/mailpoet": "^5.17",
-    "wpackagist-plugin/two-factor": "^0.9.1"
+    "wpackagist-plugin/mailpoet": "5.46.0",
+    "wpackagist-plugin/revisionary": "4.3.6",
+    "wpackagist-plugin/role-enforcement-for-two-factor": "1.0.0",
+    "wpackagist-plugin/two-factor": "0.17.0"
   },
   "exclude": [
     "municipio-se/modularity-noticeboard"
