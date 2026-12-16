@@ -27,7 +27,7 @@
     "considbrs-webdev/modularity-noticeboard": "dev-dev",
     "considbrs-webdev/modularity-opening-hours": "1.1.2",
     "considbrs-webdev/revisionary-municipio-frontend": "1.5.0",
-    "considbrs-webdev/typesense-search": "1.12.0",
+    "considbrs-webdev/typesense-search": "1.13.0",
     "helsingborg-stad/api-event-manager": "3.19.0",
     "municipio-se/visma-xml-import": "dev-main",
     "wpackagist-plugin/mailpoet": "5.46.0",
